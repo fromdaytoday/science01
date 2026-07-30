@@ -483,6 +483,93 @@
         <span id="toastMsg" class="text-sm font-medium">저장되었습니다.</span>
     </div>
 
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Firebase 구성 정보
+        const firebaseConfig = {
+          apiKey: "AIzaSyCdUPsMiCIGUdDnziE5xFsUIke1cGVQuvU",
+          authDomain: "science01-000.firebaseapp.com",
+          projectId: "science01-000",
+          storageBucket: "science01-000.firebasestorage.app",
+          messagingSenderId: "444386161634",
+          appId: "1:444386161634:web:0a9507d9c36466ea24bfbb"
+        };
+
+        // Firebase 앱 초기화
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'science01-000';
+        const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'climateState', 'sharedDoc');
+
+        let currentUser = null;
+
+        // Firebase 인증 및 실시간 동기화 리스너 등록
+        window.initFirebase = async function() {
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    try {
+                        const userCred = await signInWithCustomToken(auth, __initial_auth_token);
+                        currentUser = userCred.user;
+                    } catch (tokenErr) {
+                        console.warn("Custom token auth unavailable:", tokenErr.message);
+                    }
+                }
+                
+                if (!currentUser) {
+                    try {
+                        const userCred = await signInAnonymously(auth);
+                        currentUser = userCred.user;
+                    } catch (anonErr) {
+                        console.warn("Anonymous auth unavailable in Firebase console (running in standalone / Apps Script mode):", anonErr.message);
+                    }
+                }
+
+                if (!currentUser) {
+                    console.info("Firebase Auth not active - relying on LocalStorage & Google Apps Script sync.");
+                    return;
+                }
+
+                // 실시간 데이터 수신
+                onSnapshot(docRef, (docSnap) => {
+                    if (docSnap.exists()) {
+                        const data = docSnap.data();
+                        if (data.rubricChecked) appState.rubricChecked = data.rubricChecked;
+                        if (data.galleryItems) appState.galleryItems = data.galleryItems;
+                        if (data.evaluations) appState.evaluations = data.evaluations;
+
+                        if (typeof renderRubricChecklist === 'function') renderRubricChecklist();
+                        if (typeof renderGallery === 'function') renderGallery();
+                        if (typeof renderScoreBoard === 'function') renderScoreBoard();
+                    }
+                }, (err) => {
+                    console.warn("Firestore listener notice:", err);
+                });
+            } catch (err) {
+                console.warn("Firebase initialization notice:", err);
+            }
+        };
+
+        // Firestore 저장 함수
+        window.syncToFirebase = async function() {
+            if (!currentUser) return;
+            try {
+                await setDoc(docRef, {
+                    rubricChecked: appState.rubricChecked,
+                    galleryItems: appState.galleryItems,
+                    evaluations: appState.evaluations,
+                    lastUpdated: new Date().toISOString()
+                }, { merge: true });
+            } catch (e) {
+                console.warn("Firestore sync notice:", e);
+            }
+        };
+    </script>
+
     <script>
         // =========================================================================
         // 1. DATA DEFINITIONS & STATE AT THE TOP SCOPE
@@ -576,6 +663,9 @@
 
         function initApp() {
             loadSavedData();
+            if (window.initFirebase) {
+                window.initFirebase();
+            }
             renderRubricChecklist();
             renderGallery();
             renderScoreBoard();
@@ -615,6 +705,10 @@
                 localStorage.setItem('inwang_evaluations', JSON.stringify(appState.evaluations));
             } catch (e) {
                 console.warn('LocalStorage save blocked:', e);
+            }
+
+            if (window.syncToFirebase) {
+                window.syncToFirebase();
             }
 
             if (typeof google !== 'undefined' && google && google.script && google.script.run) {
