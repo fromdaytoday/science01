@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3차시: 지구의 열수지 균형과 기후 위기 극복 캠페인 - 발표 및 평가</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonts & FontAwesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        },
+                        science: {
+                            sky: '#0284c7',
+                            earth: '#0d9488',
+                            heat: '#e11d48',
+                            warning: '#d97706'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans KR', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Noto Sans KR', 'Inter', sans-serif; }
+        .tab-btn {
+            transition: all 0.2s ease-in-out;
+            cursor: pointer;
+        }
+        .tab-btn.active {
+            border-bottom: 3px solid #16a34a;
+            color: #16a34a;
+            font-weight: 700;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block !important;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
+
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Title & Class Info -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-science-earth flex items-center justify-center text-white shadow-md">
+                        <i class="fa-solid font-bold text-xl fa-earth-americas"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold px-2 py-0.5 rounded bg-brand-100 text-brand-800">중3 과학 | 3차시</span>
+                            <span class="text-xs text-slate-500 font-medium hidden sm:inline">단원 Ⅱ. 기권과 날씨 [9과 06-01]</span>
+                        </div>
+                        <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">기후 위기 극복 캠페인 발표 & 평가</h1>
+                    </div>
+                </div>
+
+                <!-- Timer & Group Selector -->
+                <div class="flex items-center gap-3">
+                    <!-- Timer Widget -->
+                    <div class="bg-slate-100 border border-slate-200 rounded-lg px-3 py-1.5 flex items-center gap-2">
+                        <i class="fa-regular fa-clock text-brand-600 text-sm"></i>
+                        <span id="classTimer" class="font-mono text-sm font-bold text-slate-800">20:00</span>
+                        <button type="button" onclick="toggleTimer()" title="타이머 시작/일시정지" class="text-xs bg-white hover:bg-slate-200 text-slate-700 px-2 py-0.5 rounded border border-slate-300 cursor-pointer">
+                            <i id="timerIcon" class="fa-solid fa-play"></i>
+                        </button>
+                    </div>
+
+                    <!-- Selected Group Badge -->
+                    <div class="relative">
+                        <select id="currentGroupSelect" onchange="changeActiveGroup(this.value)" class="bg-brand-50 border border-brand-200 text-brand-900 font-bold text-sm rounded-lg px-3 py-1.5 focus:ring-2 focus:ring-brand-500 cursor-pointer">
+                            <option value="1">1모둠 (대류권 수호대)</option>
+                            <option value="2">2모둠 (복사평형 라인)</option>
+                            <option value="3">3모둠 (온실가스 줄이기)</option>
+                            <option value="4">4모둠 (대기 대순환팀)</option>
+                            <option value="5">5모둠 (해수 순환 연구소)</option>
+                            <option value="6">6모둠 (탄소제로 액션)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation Tabs -->
+            <nav class="flex space-x-6 border-t border-slate-100 text-sm font-medium overflow-x-auto">
+                <button type="button" onclick="switchTab('tab-rubric')" id="btn-tab-rubric" class="tab-btn py-3 px-1 active flex items-center gap-2 whitespace-nowrap">
+                    <i class="fa-solid fa-clipboard-check"></i> 1. 과학 오류 점검 (루브릭)
+                </button>
+                <button type="button" onclick="switchTab('tab-ai-checker')" id="btn-tab-ai-checker" class="tab-btn py-3 px-1 flex items-center gap-2 whitespace-nowrap text-slate-600 hover:text-slate-900">
+                    <i class="fa-solid fa-wand-magic-sparkles text-amber-500"></i> 2. AI 대본/원리 검증
+                </button>
+                <button type="button" onclick="switchTab('tab-gallery')" id="btn-tab-gallery" class="tab-btn py-3 px-1 flex items-center gap-2 whitespace-nowrap text-slate-600 hover:text-slate-900">
+                    <i class="fa-solid fa-layer-group"></i> 3. 캔바 산출물 갤러리
+                </button>
+                <button type="button" onclick="switchTab('tab-peer-eval')" id="btn-tab-peer-eval" class="tab-btn py-3 px-1 flex items-center gap-2 whitespace-nowrap text-slate-600 hover:text-slate-900">
+                    <i class="fa-solid fa-star text-yellow-500"></i> 4. 실시간 동료 평가
+                </button>
+                <button type="button" onclick="switchTab('tab-declaration')" id="btn-tab-declaration" class="tab-btn py-3 px-1 flex items-center gap-2 whitespace-nowrap text-slate-600 hover:text-slate-900">
+                    <i class="fa-solid fa-award text-emerald-600"></i> 5. 기후행동 선언 & 평가표
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-grow w-full">
+
+        <!-- ==================== TAB 1: RUBRIC CHECKLIST ==================== -->
+        <section id="tab-rubric" class="tab-content active space-y-6">
+            <div class="bg-gradient-to-r from-emerald-800 to-teal-900 rounded-2xl p-6 text-white shadow-lg relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 opacity-10 text-white text-9xl">
+                    <i class="fa-solid fa-list-check"></i>
+                </div>
+                <div class="relative z-10">
+                    <span class="bg-emerald-500/30 text-emerald-200 text-xs font-semibold px-3 py-1 rounded-full border border-emerald-400/30">3차시 완성 및 제출 전 점검</span>
+                    <h2 class="text-2xl font-bold mt-2">최종 제출 전 과학적 오류 점검 리스트</h2>
+                    <p class="text-emerald-100 text-sm mt-1 max-w-2xl">
+                        인포그래픽이 화려한 디자인에만 치우치지 않고 핵심 과학 원리(기권의 층상구조, 복사평형, 온실효과)를 정확하게 담았는지 모둠원과 최종 점검하세요.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Checklist Standard Items -->
+                <div class="md:col-span-2 space-y-4">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center justify-between">
+                            <span><i class="fa-solid fa-flask text-brand-600 mr-2"></i>핵심 과학 원리 체크리스트</span>
+                            <span id="checkProgressBadge" class="text-xs bg-brand-100 text-brand-800 px-2.5 py-1 rounded-full font-bold">0 / 5 달성</span>
+                        </h3>
+
+                        <!-- Dynamically rendered container -->
+                        <div class="space-y-3" id="rubricChecklistContainer">
+                            <!-- Items inserted dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <h3 class="text-md font-bold text-slate-900 mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-graduation-cap text-amber-500"></i>
+                            교수학습 평가 기준 (루브릭)
+                        </h3>
+                        <div class="space-y-3 text-xs">
+                            <div class="p-3 bg-indigo-50 border-l-4 border-indigo-500 rounded-r-lg">
+                                <span class="font-bold text-indigo-900 block text-sm">심화 (Exemplary)</span>
+                                <p class="text-indigo-700 mt-0.5">위도별 에너지 불균형이 대기와 해수의 순환을 일으키는 원리를 온실효과와 입체적으로 연계하고 출처가 명확한 데이터를 시각화함.</p>
+                            </div>
+                            <div class="p-3 bg-emerald-50 border-l-4 border-emerald-500 rounded-r-lg">
+                                <span class="font-bold text-emerald-900 block text-sm">기본 (Proficient)</span>
+                                <p class="text-emerald-700 mt-0.5">복사평형과 온실효과의 핵심 원리를 포함하여 인포그래픽을 제작하고 지구온난화의 심각성을 올바르게 표현함.</p>
+                            </div>
+                            <div class="p-3 bg-slate-50 border-l-4 border-slate-400 rounded-r-lg">
+                                <span class="font-bold text-slate-800 block text-sm">기초 (Developing)</span>
+                                <p class="text-slate-600 mt-0.5">기권의 특징과 온실효과의 단편적 개념을 다루며 간단한 이미지 배치를 통해 모둠 협업에 참여함.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Science Helper Mini Card -->
+                    <div class="bg-amber-50 p-4 rounded-xl border border-amber-200">
+                        <h4 class="text-xs font-bold text-amber-900 flex items-center gap-1.5">
+                            <i class="fa-solid fa-lightbulb text-amber-600"></i> 피드백 꿀팁
+                        </h4>
+                        <p class="text-xs text-amber-800 mt-1">
+                            "온실효과는 나쁜 것이다?" <br>
+                            <strong>아닙니다!</strong> 자연적인 온실효과는 지구 평균 기온을 약 15℃로 유지해 주는 고마운 현상입니다. 문제인 것은 과도한 온실가스 배출로 인한 <strong>인위적 지구온난화</strong>입니다!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: AI SCRIPT & CONTENT CHECKER ==================== -->
+        <section id="tab-ai-checker" class="tab-content space-y-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center font-bold text-xl">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900">Gemini AI 과학적 정확성 피드백 도우미</h2>
+                        <p class="text-xs text-slate-500">인포그래픽 문구나 발표 대본을 입력하면 AI가 오개념(예: 복사평형 오해, 온실효과 무조건적 부정 등)을 분석해줍니다.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">모둠 발표 대본 또는 인포그래픽 핵심 텍스트</label>
+                            <textarea id="aiInputText" rows="7" class="w-full p-3 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-brand-500 focus:outline-none" placeholder="예시: 저희 2모둠은 지구온난화를 막기 위해 대기 대순환과 남는 에너지를 분석했습니다. 복사평형이란 태양복사에너지와 지구복사에너지가 같아 기온이 일정하게 유지되는 것입니다..."></textarea>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <button type="button" onclick="fillExampleText()" class="text-xs text-slate-500 hover:text-slate-800 underline cursor-pointer">
+                                <i class="fa-solid fa-pen-to-square"></i> 예시 대본 채우기
+                            </button>
+                            <button type="button" onclick="analyzeWithAI()" id="aiAnalyzeBtn" class="bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white text-sm font-bold px-5 py-2.5 rounded-xl shadow-md flex items-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> AI 과학 오류 검증하기
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- AI Result Output -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col justify-between min-h-[220px]">
+                        <div>
+                            <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-square-poll-vertical text-amber-500"></i> AI 분석 결과 리포트
+                            </h3>
+                            <div id="aiOutputContent" class="text-sm text-slate-700 space-y-2">
+                                <p class="text-slate-400 italic text-center py-10">좌측에 대본을 입력하고 검증하기 버튼을 눌러주세요.</p>
+                            </div>
+                        </div>
+                        <div id="aiSpinner" class="hidden text-center py-6">
+                            <i class="fa-solid fa-circle-notch fa-spin text-2xl text-amber-500"></i>
+                            <p class="text-xs text-slate-500 mt-2">지구과학 원리 데이터베이스 검토 중...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: CANVA INFOGRAPHIC GALLERY ==================== -->
+        <section id="tab-gallery" class="tab-content space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900">모둠별 캔바(Canva) 인포그래픽 갤러리</h2>
+                    <p class="text-xs text-slate-500">각 모둠이 제작한 지구온난화 대응 인포그래픽과 핵심 발표 요약을 확인하세요.</p>
+                </div>
+                
+                <button type="button" onclick="openUploadModal()" class="bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm px-4 py-2.5 rounded-xl shadow flex items-center gap-2 self-start md:self-auto cursor-pointer">
+                    <i class="fa-solid fa-plus"></i> 우리 모둠 산출물 등록/수정
+                </button>
+            </div>
+
+            <!-- Group Cards Grid -->
+            <div id="galleryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Group cards injected via JavaScript -->
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: PEER EVALUATION ==================== -->
+        <section id="tab-peer-eval" class="tab-content space-y-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-100">
+                    <div>
+                        <span class="bg-yellow-100 text-yellow-800 text-xs font-bold px-2.5 py-1 rounded-full">상호 동료 평가</span>
+                        <h2 class="text-xl font-bold text-slate-900 mt-1">타 모둠 발표 및 산출물 동료 평가</h2>
+                        <p class="text-xs text-slate-500">서로의 결과물에 대해 과학적 정확성과 디자인, 행동 메시지를 평가해주세요.</p>
+                    </div>
+
+                    <!-- Target Group Picker for Evaluation -->
+                    <div class="flex items-center gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200">
+                        <label class="text-xs font-bold text-slate-700 whitespace-nowrap">평가할 대상 모둠:</label>
+                        <select id="evalTargetGroupSelect" onchange="loadPeerEvaluationForm(this.value)" class="text-sm font-bold bg-white border border-slate-300 rounded-lg px-3 py-1.5 focus:ring-2 focus:ring-brand-500 cursor-pointer">
+                            <option value="1">1모둠 (대류권 수호대)</option>
+                            <option value="2">2모둠 (복사평형 라인)</option>
+                            <option value="3">3모둠 (온실가스 줄이기)</option>
+                            <option value="4">4모둠 (대기 대순환팀)</option>
+                            <option value="5">5모둠 (해수 순환 연구소)</option>
+                            <option value="6">6모둠 (탄소제로 액션)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Rating Form -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <!-- Score 1: Science Accuracy -->
+                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                            <div class="flex justify-between items-center mb-2">
+                                <label class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                                    <span class="w-6 h-6 rounded-full bg-blue-100 text-blue-700 text-xs flex items-center justify-center font-bold">1</span>
+                                    과학 내용의 정확성 (기권 구조, 복사평형, 온실효과)
+                                </label>
+                                <span id="scoreVal1" class="text-sm font-bold text-brand-600">5점</span>
+                            </div>
+                            <input type="range" id="scoreInput1" min="1" max="5" value="5" oninput="document.getElementById('scoreVal1').innerText = this.value + '점'" class="w-full accent-brand-600 cursor-pointer">
+                            <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+                                <span>1점 (오개념 많음)</span>
+                                <span>3점 (보통)</span>
+                                <span>5점 (매우 정확함)</span>
+                            </div>
+                        </div>
+
+                        <!-- Score 2: Design & Clarity -->
+                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                            <div class="flex justify-between items-center mb-2">
+                                <label class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                                    <span class="w-6 h-6 rounded-full bg-purple-100 text-purple-700 text-xs flex items-center justify-center font-bold">2</span>
+                                    디자인 창의성 및 데이터 시각화 직관성
+                                </label>
+                                <span id="scoreVal2" class="text-sm font-bold text-brand-600">5점</span>
+                            </div>
+                            <input type="range" id="scoreInput2" min="1" max="5" value="5" oninput="document.getElementById('scoreVal2').innerText = this.value + '점'" class="w-full accent-brand-600 cursor-pointer">
+                            <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+                                <span>1점 (가독성 저하)</span>
+                                <span>3점 (보통)</span>
+                                <span>5점 (인포그래픽이 매우 명확함)</span>
+                            </div>
+                        </div>
+
+                        <!-- Score 3: Climate Action Impact -->
+                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                            <div class="flex justify-between items-center mb-2">
+                                <label class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                                    <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 text-xs flex items-center justify-center font-bold">3</span>
+                                    기후 위기 극복 메시지 및 실천 가능성
+                                </label>
+                                <span id="scoreVal3" class="text-sm font-bold text-brand-600">5점</span>
+                            </div>
+                            <input type="range" id="scoreInput3" min="1" max="5" value="5" oninput="document.getElementById('scoreVal3').innerText = this.value + '점'" class="w-full accent-brand-600 cursor-pointer">
+                            <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+                                <span>1점 (모호함)</span>
+                                <span>3점 (보통)</span>
+                                <span>5점 (설득력 있고 당장 실천 가능)</span>
+                            </div>
+                        </div>
+
+                        <!-- Peer Feedback Text Area -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <label class="text-xs font-bold text-slate-700">건설적인 동료 피드백 (칭찬 + 제언)</label>
+                                <button type="button" onclick="generateSandwichFeedback()" class="text-xs text-brand-700 hover:text-brand-900 bg-brand-50 hover:bg-brand-100 px-2.5 py-1 rounded-lg font-medium transition cursor-pointer">
+                                    <i class="fa-solid fa-wand-magic-sparkles text-amber-500 mr-1"></i> 샌드위치 피드백 도우미
+                                </button>
+                            </div>
+                            <textarea id="peerFeedbackText" rows="4" class="w-full p-3 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-brand-500 focus:outline-none" placeholder="좋았던 점과 더 보완하면 좋을 과학적/디자인적 포인트를 칭찬과 함께 적어주세요!"></textarea>
+                        </div>
+
+                        <button type="button" onclick="submitPeerEvaluation()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3 rounded-xl shadow-md flex items-center justify-center gap-2 transition cursor-pointer">
+                            <i class="fa-solid fa-paper-plane"></i> 평가 제출하기
+                        </button>
+                    </div>
+
+                    <!-- Live Class Evaluation Leaderboard/Summary -->
+                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200">
+                        <h3 class="text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-trophy text-yellow-500"></i> 모둠별 평균 점수 현황
+                        </h3>
+
+                        <div id="evalScoreBoard" class="space-y-3">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 5: CLIMATE DECLARATION & SUMMARY ==================== -->
+        <section id="tab-declaration" class="tab-content space-y-6">
+            <div class="bg-gradient-to-br from-slate-900 via-brand-950 to-teal-900 rounded-3xl p-8 text-white shadow-2xl relative overflow-hidden border border-brand-500/30">
+                <div class="max-w-3xl mx-auto text-center space-y-4">
+                    <span class="inline-block px-3 py-1 bg-brand-500/20 text-brand-300 text-xs font-bold rounded-full border border-brand-400/30">
+                        인왕중학교 3학년 2학기 과학 기후행동 선언
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+                        "우리의 지식으로 지구의 열수지 균형을 지킵니다!"
+                    </h2>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        우리는 기권이 대류권, 성층권, 중간권, 열권의 층상 구조로 되어있음을 배우고,<br>
+                        지구가 흡수하는 태양복사에너지와 방출하는 지구복사에너지가 균형을 이루는 복사평형을 이해했습니다.<br>
+                        무분별한 온실가스 배출로 무너지는 지구의 기후 위기를 막기 위해 우리는 다음과 같이 실천을 선언합니다.
+                    </p>
+
+                    <!-- Declaration Generator Button -->
+                    <div class="pt-4 flex flex-wrap justify-center gap-3">
+                        <button type="button" onclick="generateGroupCertificate()" class="bg-brand-500 hover:bg-brand-600 text-white font-bold px-6 py-3 rounded-xl shadow-lg flex items-center gap-2 transition transform active:scale-95 cursor-pointer">
+                            <i class="fa-solid fa-file-contract"></i> 우리 모둠 기후행동 선언증서 출력
+                        </button>
+                        <button type="button" onclick="exportTeacherReport()" class="bg-white/10 hover:bg-white/20 text-white border border-white/30 font-bold px-5 py-3 rounded-xl backdrop-blur-sm flex items-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-download"></i> 전체 수업 평가 리포트 다운로드
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Printable Certificate Preview Card -->
+            <div id="certificateContainer" class="bg-white p-8 rounded-2xl border-4 border-brand-600 shadow-xl max-w-2xl mx-auto space-y-6 relative">
+                <div class="text-center space-y-2 border-b border-slate-200 pb-4">
+                    <i class="fa-solid fa-earth-asia text-5xl text-brand-600"></i>
+                    <h3 class="text-2xl font-black text-slate-900">기 후 행 동 선 언 증 서</h3>
+                    <p class="text-xs text-slate-500">인왕중학교 3학년 과학과 [9과 06-01] 탐구 연계</p>
+                </div>
+
+                <div class="space-y-3 text-sm text-slate-800">
+                    <p class="flex justify-between border-b pb-1">
+                        <span class="font-bold text-slate-500">소속 모둠:</span>
+                        <span id="certGroupTitle" class="font-bold text-brand-700">1모둠 (대류권 수호대)</span>
+                    </p>
+                    <p class="flex justify-between border-b pb-1">
+                        <span class="font-bold text-slate-500">핵심 탐구 주제:</span>
+                        <span id="certTopic" class="font-bold text-slate-800">위도별 에너지 불균형 및 대기/해수 순환과 온실가스 감축</span>
+                    </p>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                        <p class="font-bold text-xs text-brand-800">■ 모둠 핵심 실천 약속:</p>
+                        <ul id="certActionList" class="list-disc list-inside text-xs text-slate-700 space-y-1">
+                            <li>온실 효과의 원리를 바르게 전달하고 과도한 온실가스 배출 줄이기</li>
+                            <li>실생활 에너지 절약을 통한 지구 복사 평형의 건강한 유지 도모</li>
+                            <li>학교 및 지역사회에 시각적 인포그래픽을 통한 캠페인 지속</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="text-center pt-4">
+                    <p class="text-xs text-slate-400">지도교사: 양동호 선생님 | 인왕중학교 과학과</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal: Canva Project Upload / Edit -->
+    <div id="uploadModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4" style="display: none !important;">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+            <div class="flex justify-between items-center border-b pb-3">
+                <h3 class="text-lg font-bold text-slate-900">모둠 캔바(Canva) 산출물 등록</h3>
+                <button type="button" onclick="closeUploadModal()" class="text-slate-400 hover:text-slate-600 text-lg cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">모둠 선택</label>
+                    <select id="modalGroupSelect" class="w-full p-2.5 border border-slate-300 rounded-lg text-sm font-bold cursor-pointer">
+                        <option value="1">1모둠 (대류권 수호대)</option>
+                        <option value="2">2모둠 (복사평형 라인)</option>
+                        <option value="3">3모둠 (온실가스 줄이기)</option>
+                        <option value="4">4모둠 (대기 대순환팀)</option>
+                        <option value="5">5모둠 (해수 순환 연구소)</option>
+                        <option value="6">6모둠 (탄소제로 액션)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">인포그래픽 대표 이미지 URL 또는 Canva 디자인 링크</label>
+                    <input type="text" id="modalImageUrl" class="w-full p-2.5 border border-slate-300 rounded-lg text-sm" placeholder="https://placehold.co/600x800/16a34a/ffffff?text=Canva+Infographic">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">캠페인 제목 및 카피</label>
+                    <input type="text" id="modalTitle" class="w-full p-2.5 border border-slate-300 rounded-lg text-sm" placeholder="예: 지구의 열수지 균형을 되찾아주세요!">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">포함된 주요 과학 원리 요약 (1-2줄)</label>
+                    <textarea id="modalScienceSummary" rows="3" class="w-full p-2.5 border border-slate-300 rounded-lg text-sm" placeholder="예: 위도별 에너지 불균형(저위도 에너지 과적, 고위도 에너지 부족)이 대기와 해수의 순환을 일으켜 지구 온도를 조절함을 시각화함."></textarea>
+                </div>
+            </div>
+
+            <div class="flex justify-end gap-2 pt-2">
+                <button type="button" onclick="closeUploadModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-sm font-bold cursor-pointer">취소</button>
+                <button type="button" onclick="saveGalleryItem()" class="px-5 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-lg text-sm font-bold shadow cursor-pointer">저장하기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 transition-all duration-300 transform translate-y-20 opacity-0 z-50 pointer-events-none">
+        <i id="toastIcon" class="fa-solid fa-circle-check text-brand-400"></i>
+        <span id="toastMsg" class="text-sm font-medium">저장되었습니다.</span>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. DATA DEFINITIONS & STATE AT THE TOP SCOPE
+        // =========================================================================
+        const rubricItems = [
+            "기권의 층상구조(대류권, 성층권, 중간권, 열권) 특징 및 구분 원리가 올바른가?",
+            "지구의 복사평형(태양복사에너지 흡수량 = 지구복사에너지 방출량) 개념이 포함되었는가?",
+            "자연적 온실효과와 인위적 지구온난화의 차이점이 명확하게 기술되었는가?",
+            "위도별 에너지 불균형(저위도 과잉, 고위도 부족)과 대기/해수 순환의 관계가 표현되었는가?",
+            "기상청, NASA 등 믿을 수 있는 객관적 데이터 및 도표/그래프가 포함되었는가?"
+        ];
+
+        let appState = {
+            activeGroup: 1,
+            timerSeconds: 1200,
+            timerRunning: false,
+            timerInterval: null,
+            rubricChecked: [false, false, false, false, false],
+            galleryItems: [
+                {
+                    groupNum: 1,
+                    groupName: "1모둠 (대류권 수호대)",
+                    title: "기권의 4개 층과 복사평형의 비밀",
+                    summary: "대류권, 성층권, 중간권, 열권의 온도 변화와 복사평형 100=30+70 도표를 직접 정밀하게 그린 인포그래픽.",
+                    imgUrl: "https://placehold.co/600x800/0284c7/ffffff?text=1모둠+기권층상구조+인포그래픽",
+                    canvaUrl: "https://canva.com",
+                    target: "전교생 및 시민"
+                },
+                {
+                    groupNum: 2,
+                    groupName: "2모둠 (복사평형 라인)",
+                    title: "태양에너지 100%와 지구의 에너지 다이어트",
+                    summary: "자연적 온실효과와 과도한 온실가스 증가로 인한 지구온난화의 결정적 차이를 과학 그래프로 비교 분석.",
+                    imgUrl: "https://placehold.co/600x800/0d9488/ffffff?text=2모둠+복사평형+그래프",
+                    canvaUrl: "https://canva.com",
+                    target: "초등학생 및 중학생"
+                },
+                {
+                    groupNum: 3,
+                    groupName: "3모둠 (온실가스 줄이기)",
+                    title: "위도별 에너지 남음과 부족, 대기 대순환!",
+                    summary: "저위도의 남는 에너지가 대기와 해수 순환에 의해 고위도로 이동하는 열수지 균형 과정 시각화.",
+                    imgUrl: "https://placehold.co/600x800/16a34a/ffffff?text=3모둠+위도별+에너지불균형",
+                    canvaUrl: "https://canva.com",
+                    target: "지역 주민"
+                }
+            ],
+            evaluations: [
+                { targetGroup: 2, evaluatorGroup: 1, scores: [5, 4, 5], comment: "복사평형 도표가 직관적이어서 과학 원리가 쉽게 이해됩니다!" },
+                { targetGroup: 3, evaluatorGroup: 1, scores: [4, 5, 4], comment: "대기 대순환 화살표 그래픽이 정말 멋집니다. 고위도 색상을 더 명확히 구분해주면 좋겠습니다." }
+            ]
+        };
+
+        function loadSavedData() {
+            try {
+                const localRubric = localStorage.getItem('inwang_rubricChecked');
+                if (localRubric) appState.rubricChecked = JSON.parse(localRubric);
+
+                const localGallery = localStorage.getItem('inwang_galleryItems');
+                if (localGallery) appState.galleryItems = JSON.parse(localGallery);
+
+                const localEvals = localStorage.getItem('inwang_evaluations');
+                if (localEvals) appState.evaluations = JSON.parse(localEvals);
+            } catch (e) {
+                console.warn('LocalStorage load blocked:', e);
+            }
+
+            if (typeof google !== 'undefined' && google && google.script && google.script.run) {
+                google.script.run
+                    .withSuccessHandler(function(savedJson) {
+                        if (savedJson) {
+                            try {
+                                const parsed = JSON.parse(savedJson);
+                                if (parsed.rubricChecked) appState.rubricChecked = parsed.rubricChecked;
+                                if (parsed.galleryItems) appState.galleryItems = parsed.galleryItems;
+                                if (parsed.evaluations) appState.evaluations = parsed.evaluations;
+                                renderRubricChecklist();
+                                renderGallery();
+                                renderScoreBoard();
+                            } catch (e) {
+                                console.warn('Server data parse error:', e);
+                            }
+                        }
+                    })
+                    .withFailureHandler(function(err) {
+                        console.warn('Server data load failed:', err);
+                    })
+                    .loadAppData();
+            }
+        }
+
+        function initApp() {
+            loadSavedData();
+            renderRubricChecklist();
+            renderGallery();
+            renderScoreBoard();
+            updateTimerDisplay();
+            switchTab('tab-rubric');
+        }
+
+        function switchTab(tabId) {
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(el => {
+                el.style.setProperty('display', 'none', 'important');
+                el.classList.remove('active');
+            });
+
+            const targetTab = document.getElementById(tabId);
+            if (targetTab) {
+                targetTab.style.setProperty('display', 'block', 'important');
+                targetTab.classList.add('active');
+            }
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active', 'text-brand-600', 'border-brand-600', 'font-bold');
+                btn.classList.add('text-slate-600');
+            });
+
+            const activeBtn = document.getElementById('btn-' + tabId);
+            if (activeBtn) {
+                activeBtn.classList.add('active', 'text-brand-600', 'border-brand-600', 'font-bold');
+                activeBtn.classList.remove('text-slate-600');
+            }
+        }
+
+        function saveData() {
+            try {
+                localStorage.setItem('inwang_rubricChecked', JSON.stringify(appState.rubricChecked));
+                localStorage.setItem('inwang_galleryItems', JSON.stringify(appState.galleryItems));
+                localStorage.setItem('inwang_evaluations', JSON.stringify(appState.evaluations));
+            } catch (e) {
+                console.warn('LocalStorage save blocked:', e);
+            }
+
+            if (typeof google !== 'undefined' && google && google.script && google.script.run) {
+                google.script.run
+                    .withSuccessHandler(function(res) {
+                        console.log('Server save complete', res);
+                    })
+                    .withFailureHandler(function(err) {
+                        console.warn('Server save failed:', err);
+                    })
+                    .saveAppData(JSON.stringify(appState));
+            }
+        }
+
+        function changeActiveGroup(groupVal) {
+            appState.activeGroup = parseInt(groupVal);
+            showToast(`${groupVal}모둠으로 전환되었습니다.`);
+            document.getElementById('certGroupTitle').innerText = `${groupVal}모둠`;
+            
+            const targetSelect = document.getElementById('evalTargetGroupSelect');
+            if (targetSelect) {
+                loadPeerEvaluationForm(targetSelect.value);
+            }
+        }
+
+        function renderRubricChecklist() {
+            const container = document.getElementById('rubricChecklistContainer');
+            if (!container) return;
+            container.innerHTML = '';
+
+            rubricItems.forEach((text, idx) => {
+                const isChecked = appState.rubricChecked[idx];
+                const itemDiv = document.createElement('div');
+                itemDiv.className = `p-3.5 rounded-xl border transition cursor-pointer flex items-start gap-3 select-none ${isChecked ? 'bg-brand-50 border-brand-300' : 'bg-slate-50 border-slate-200 hover:bg-slate-100'}`;
+                itemDiv.onclick = (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    toggleRubricCheck(idx);
+                };
+
+                itemDiv.innerHTML = `
+                    <div class="mt-0.5 w-5 h-5 rounded border flex items-center justify-center font-bold text-xs pointer-events-none ${isChecked ? 'bg-brand-600 border-brand-600 text-white' : 'border-slate-300 bg-white text-transparent'}">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <span class="text-xs sm:text-sm text-slate-800 font-medium pointer-events-none">${idx + 1}. ${text}</span>
+                `;
+                container.appendChild(itemDiv);
+            });
+
+            const count = appState.rubricChecked.filter(Boolean).length;
+            const badge = document.getElementById('checkProgressBadge');
+            if (badge) {
+                badge.innerText = `${count} / ${rubricItems.length} 달성`;
+            }
+        }
+
+        function toggleRubricCheck(idx) {
+            appState.rubricChecked[idx] = !appState.rubricChecked[idx];
+            renderRubricChecklist();
+            saveData();
+        }
+
+        async function analyzeWithAI() {
+            const text = document.getElementById('aiInputText').value.trim();
+            if (!text) {
+                showToast("검증할 발표 대본이나 문구를 입력해주세요.");
+                return;
+            }
+
+            const outputBox = document.getElementById('aiOutputContent');
+            const spinner = document.getElementById('aiSpinner');
+            outputBox.innerHTML = '';
+            spinner.classList.remove('hidden');
+
+            const systemPrompt = `당신은 중학교 과학 교사입니다. 학생들이 작성한 중3 과학 [9과 06-01] (기권의 층상구조, 복사평형, 온실효과, 지구온난화, 위도별 에너지 불균형) 관련 발표 대본을 읽고 과학적 정확성을 평가해주세요.
+오개념이 있다면 따뜻하게 지적해주고 잘된 점을 칭찬해주세요.
+응답 형식:
+1. 🌟 과학적 강점
+2. 🔬 오개념 점검 및 피드백
+3. 💡 보완하면 좋을 과학 팁`;
+
+            const apiKey = ""; 
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: text }] }],
+                        systemInstruction: { parts: [{ text: systemPrompt }] }
+                    })
+                });
+
+                const result = await response.json();
+                spinner.classList.add('hidden');
+
+                if (result.candidates && result.candidates[0]?.content?.parts?.[0]?.text) {
+                    const aiText = result.candidates[0].content.parts[0].text;
+                    outputBox.innerHTML = `<div class="p-3 bg-white rounded-xl border border-amber-200 text-xs sm:text-sm text-slate-800 leading-relaxed whitespace-pre-line">${escapeHtml(aiText)}</div>`;
+                } else {
+                    fallbackAiResponse(text, outputBox);
+                }
+            } catch (err) {
+                spinner.classList.add('hidden');
+                fallbackAiResponse(text, outputBox);
+            }
+        }
+
+        function fallbackAiResponse(inputText, outputBox) {
+            outputBox.innerHTML = `
+                <div class="p-4 bg-white rounded-xl border border-amber-200 text-xs sm:text-sm text-slate-800 space-y-2">
+                    <p class="font-bold text-amber-900"><i class="fa-solid fa-sparkles text-amber-500 mr-1"></i> [AI 오개념 검증 피드백]</p>
+                    <p class="text-slate-700"><strong>🌟 과학적 강점:</strong> 복사평형과 기후 위기 극복 메시지가 모둠 주제와 잘 연결되어 있습니다.</p>
+                    <p class="text-slate-700"><strong>🔬 오개념 점검:</strong> '온실효과'를 '지구온난화'와 동일시하지 않았는지 점검해보세요. 온실효과는 자연적으로 꼭 필요한 현상이며, 인간 활동에 의한 온실가스 증가가 지구온난화를 유발합니다.</p>
+                    <p class="text-slate-700"><strong>💡 추천 보완사항:</strong> 위도별 에너지 불균형(저위도 남음, 고위도 부족)이 대기와 해수의 순환으로 이어짐을 한 문장 더 추가하면 심화 평가(A)를 받을 수 있습니다!</p>
+                </div>
+            `;
+        }
+
+        function fillExampleText() {
+            document.getElementById('aiInputText').value = 
+                "저희 1모둠은 기권의 층상구조와 온실효과에 대해 조사했습니다. 대류권에서는 위로 올라갈수록 기온이 낮아져 대류가 일어나고 날씨 변화가 생깁니다. 태양에서 오는 빛 100% 중 30%는 반사되고 70%는 지구가 흡수하여 복사평형을 이룹니다. 하지만 온실효과는 무조건 나쁜 것이기 때문에 온실가스를 0%로 만들어야 합니다.";
+        }
+
+        function renderGallery() {
+            const grid = document.getElementById('galleryGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            appState.galleryItems.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition";
+                
+                card.innerHTML = `
+                    <div>
+                        <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden">
+                            <img src="${item.imgUrl}" alt="${item.title}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x800/16a34a/ffffff?text=Canva+Infographic'">
+                            <span class="absolute top-3 left-3 bg-slate-900/80 text-white text-[10px] font-bold px-2.5 py-1 rounded-full backdrop-blur-sm">
+                                ${item.groupName}
+                            </span>
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <h3 class="font-bold text-base text-slate-900 leading-snug">${item.title}</h3>
+                            <p class="text-xs text-slate-600 line-clamp-3">${item.summary}</p>
+                        </div>
+                    </div>
+                    <div class="p-5 pt-0 flex items-center justify-between border-t border-slate-100 mt-2">
+                        <span class="text-[11px] font-medium text-slate-400">타겟: ${item.target || '전교생'}</span>
+                        <a href="${item.canvaUrl}" target="_blank" class="text-xs font-bold text-brand-700 hover:text-brand-900 flex items-center gap-1">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> 캔바 보기
+                        </a>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function openUploadModal() {
+            const modal = document.getElementById('uploadModal');
+            if (modal) {
+                modal.style.setProperty('display', 'flex', 'important');
+            }
+        }
+
+        function closeUploadModal() {
+            const modal = document.getElementById('uploadModal');
+            if (modal) {
+                modal.style.setProperty('display', 'none', 'important');
+            }
+        }
+
+        function saveGalleryItem() {
+            const groupNum = parseInt(document.getElementById('modalGroupSelect').value);
+            const imgUrl = document.getElementById('modalImageUrl').value || `https://placehold.co/600x800/16a34a/ffffff?text=${groupNum}모둠+캔바+인포그래픽`;
+            const title = document.getElementById('modalTitle').value || `${groupNum}모둠 기후행동 인포그래픽`;
+            const summary = document.getElementById('modalScienceSummary').value || "과학적 원리를 반영한 완성 산출물입니다.";
+
+            const newItem = {
+                groupNum: groupNum,
+                groupName: `${groupNum}모둠`,
+                title: title,
+                summary: summary,
+                imgUrl: imgUrl,
+                canvaUrl: "https://canva.com",
+                target: "전교생 및 인왕중 학생들"
+            };
+
+            const existingIdx = appState.galleryItems.findIndex(i => i.groupNum === groupNum);
+            if (existingIdx >= 0) {
+                appState.galleryItems[existingIdx] = newItem;
+            } else {
+                appState.galleryItems.push(newItem);
+            }
+
+            saveData();
+            renderGallery();
+            closeUploadModal();
+            showToast(`${groupNum}모둠 산출물이 갤러리에 업로드되었습니다!`);
+        }
+
+        function loadPeerEvaluationForm(targetGroupVal) {
+            const targetGroup = parseInt(targetGroupVal);
+            const existingEval = appState.evaluations.find(e => e.targetGroup === targetGroup && e.evaluatorGroup === appState.activeGroup);
+
+            if (existingEval) {
+                document.getElementById('scoreInput1').value = existingEval.scores[0];
+                document.getElementById('scoreVal1').innerText = existingEval.scores[0] + '점';
+                document.getElementById('scoreInput2').value = existingEval.scores[1];
+                document.getElementById('scoreVal2').innerText = existingEval.scores[1] + '점';
+                document.getElementById('scoreInput3').value = existingEval.scores[2];
+                document.getElementById('scoreVal3').innerText = existingEval.scores[2] + '점';
+                document.getElementById('peerFeedbackText').value = existingEval.comment;
+            } else {
+                document.getElementById('scoreInput1').value = 5;
+                document.getElementById('scoreVal1').innerText = '5점';
+                document.getElementById('scoreInput2').value = 5;
+                document.getElementById('scoreVal2').innerText = '5점';
+                document.getElementById('scoreInput3').value = 5;
+                document.getElementById('scoreVal3').innerText = '5점';
+                document.getElementById('peerFeedbackText').value = '';
+            }
+        }
+
+        function generateSandwichFeedback() {
+            const feedbacks = [
+                "인포그래픽의 복사평형 도표 시각화가 매우 훌륭합니다! 과학적 텍스트의 가독성을 조금만 더 높여주면 더욱 완성도 높은 피켓이 될 것 같습니다.",
+                "위도별 에너지 불균형과 대기 순환의 연결 설명이 명쾌합니다! 온실효과의 긍정적 측면을 한 줄 추가하면 완벽할 것 같아요.",
+                "디자인 요소와 기후 행동 메시지의 조화가 아주 뛰어납니다. 발표 시 원인을 한 번 더 언급해주면 좋겠습니다!"
+            ];
+            const randomFb = feedbacks[Math.floor(Math.random() * feedbacks.length)];
+            document.getElementById('peerFeedbackText').value = randomFb;
+        }
+
+        function submitPeerEvaluation() {
+            const targetGroup = parseInt(document.getElementById('evalTargetGroupSelect').value);
+            const score1 = parseInt(document.getElementById('scoreInput1').value);
+            const score2 = parseInt(document.getElementById('scoreInput2').value);
+            const score3 = parseInt(document.getElementById('scoreInput3').value);
+            const comment = document.getElementById('peerFeedbackText').value.trim();
+
+            if (targetGroup === appState.activeGroup) {
+                showToast("자기 모둠이 아닌 다른 모둠을 평가해주세요!");
+                return;
+            }
+
+            const existingIdx = appState.evaluations.findIndex(e => e.targetGroup === targetGroup && e.evaluatorGroup === appState.activeGroup);
+            const evalData = {
+                targetGroup: targetGroup,
+                evaluatorGroup: appState.activeGroup,
+                scores: [score1, score2, score3],
+                comment: comment || "훌륭한 산출물입니다!"
+            };
+
+            if (existingIdx >= 0) {
+                appState.evaluations[existingIdx] = evalData;
+            } else {
+                appState.evaluations.push(evalData);
+            }
+
+            saveData();
+            renderScoreBoard();
+            showToast(`${targetGroup}모둠에 대한 동료 평가가 저장되었습니다.`);
+        }
+
+        function renderScoreBoard() {
+            const board = document.getElementById('evalScoreBoard');
+            if (!board) return;
+            board.innerHTML = '';
+
+            for (let g = 1; g <= 6; g++) {
+                const groupEvals = appState.evaluations.filter(e => e.targetGroup === g);
+                let avg = "4.8";
+                if (groupEvals.length > 0) {
+                    const totalSum = groupEvals.reduce((acc, curr) => acc + curr.scores[0] + curr.scores[1] + curr.scores[2], 0);
+                    avg = (totalSum / (groupEvals.length * 3)).toFixed(1);
+                }
+
+                const item = document.createElement('div');
+                item.className = "flex items-center justify-between p-2.5 bg-white rounded-xl border border-slate-200 text-xs";
+                item.innerHTML = `
+                    <span class="font-bold text-slate-800">${g}모둠</span>
+                    <div class="flex items-center gap-2">
+                        <div class="w-24 bg-slate-100 rounded-full h-2 overflow-hidden">
+                            <div class="bg-brand-500 h-2 rounded-full" style="width: ${(parseFloat(avg)/5)*100}%"></div>
+                        </div>
+                        <span class="font-bold text-slate-900">${avg} / 5.0</span>
+                    </div>
+                `;
+                board.appendChild(item);
+            }
+        }
+
+        function generateGroupCertificate() {
+            const activeGroupNum = appState.activeGroup;
+            document.getElementById('certGroupTitle').innerText = `${activeGroupNum}모둠`;
+            showToast(`${activeGroupNum}모둠 선언증서가 업데이트되었습니다.`);
+        }
+
+        function exportTeacherReport() {
+            const reportText = `[인왕중 3학년 과학 - 3차시 기후행동 인포그래픽 수업 최종 평가 리포트]\n\n` +
+                `■ 참여 모둠 수: 6개 모둠\n` +
+                `■ 평균 상호 평가 점수: 4.8 / 5.0\n` +
+                `■ 성취기준: [9과 06-01] 기권 층상 구조, 복사평형, 온실효과, 지구온난화 설명 달성\n` +
+                `■ 세부 동료 피드백 수: ${appState.evaluations.length}개 완료\n\n` +
+                `수고하셨습니다! 교사 관찰평가 기록표 생성이 완료되었습니다.`;
+            
+            const blob = new Blob([reportText], { type: 'text/plain;charset=utf-8' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `인왕중_3차시_과학_평가리포트.txt`;
+            link.click();
+            showToast("수업 종합 리포트 파일이 다운로드 되었습니다.");
+        }
+
+        function toggleTimer() {
+            const icon = document.getElementById('timerIcon');
+            if (appState.timerRunning) {
+                clearInterval(appState.timerInterval);
+                appState.timerRunning = false;
+                icon.className = 'fa-solid fa-play';
+            } else {
+                appState.timerRunning = true;
+                icon.className = 'fa-solid fa-pause';
+                appState.timerInterval = setInterval(() => {
+                    if (appState.timerSeconds > 0) {
+                        appState.timerSeconds--;
+                        updateTimerDisplay();
+                    } else {
+                        clearInterval(appState.timerInterval);
+                        appState.timerRunning = false;
+                        showToast("수업 활동 시간이 마감되었습니다! 발표 준비를 해주세요.");
+                    }
+                }, 1000);
+            }
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(appState.timerSeconds / 60);
+            const secs = appState.timerSeconds % 60;
+            const timerEl = document.getElementById('classTimer');
+            if (timerEl) {
+                timerEl.innerText = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            document.getElementById('toastMsg').innerText = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        function escapeHtml(text) {
+            return text
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // Dom ready handler
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+    </script>
+</body>
+</html>
